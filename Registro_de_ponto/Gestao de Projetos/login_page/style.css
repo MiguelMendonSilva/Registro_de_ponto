@@ -1,0 +1,163 @@
+/*Estilo Global */
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #000dbb, #07058b, #010152);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+.logo {
+    position: absolute;
+    /* permite posicionar em qualquer lugar */
+    top: 55px;
+    /* sobe mais para o topo da tela (ajuste esse valor) */
+    left: 15%;
+    /* empurra da esquerda para a direita */
+}
+
+.smart {
+    color: white;
+    font-size: 120px;
+    font-weight: bold;
+    line-height: 1;
+    margin: 0;
+}
+
+.ponto {
+    color: #3AB4FF;
+    /* azul */
+    font-size: 108px;
+    font-weight: bold;
+    padding-left: 80px;
+    /* empurra um pouco para a direita em relação ao "Smart" */
+    line-height: 0.5;
+    margin: 0;
+}
+
+.slogan {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    color: #fff;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Estilo Login*/
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 400px;
+    padding: 20px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: 190px;
+}
+
+.login-box {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 12px 12px 0px rgba(0, 123, 255, 0.9);
+    text-align: center;
+    width: 100%;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 30px;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.input-group i {
+    margin-left: 10px;
+    margin-right: 5px;
+    color: #888;
+}
+
+.input-group input {
+    border: none;
+    outline: none;
+    padding: 10px;
+    background-color: transparent;
+    font-size: 16px;
+    width: 100%;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 15px;
+
+}
+
+.options label {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 5;
+}
+
+.options a {
+    color: #0898f8;
+    text-decoration: none;
+    font-size: 12px;
+
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #2506ee, #0499fc);
+    color: #FFF;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3;
+}
+
+.login-btn:hover {
+    background: linear-gradient(90deg, #0499fc, #2506ee);
+}
+
+.login-btn:active {
+    background: #127ae9;
+    /* cor mais escura ao clicar */
+}
+
+
+.signup-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: #0499fc;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+.signup-link a:hover,
+.options a:hover {
+    color: #0499fc;
+}

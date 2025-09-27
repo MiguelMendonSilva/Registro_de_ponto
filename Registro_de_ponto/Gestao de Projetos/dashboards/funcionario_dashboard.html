@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Colaborador - Smart Ponto</title>
+    <link rel="stylesheet" href="style_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        /* Estilo adicional para o botão de ponto */
+        .ponto-btn {
+            background: linear-gradient(90deg, #0076fd, #0276e2);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 30px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        .ponto-btn:hover {
+            background: linear-gradient(90deg, #1956ff, #005de9 );
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#">Minha Folha</a></li>
+            <li><a href="#">Solicitar Ajustes</a></li>
+            <li><a href="#">Meu Banco de Horas</a></li>
+        </ul>
+    </nav>
+    <div class="main-content">
+        <h1>Portal do Colaborador</h1>
+        <button class="ponto-btn" onclick="alert('Ponto registrado com sucesso!')">
+            <i class="fas fa-clock"></i> Bater Ponto
+        </button>
+    </div>
+</body>
+</html>
