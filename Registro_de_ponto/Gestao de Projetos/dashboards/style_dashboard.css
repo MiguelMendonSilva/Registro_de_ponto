@@ -1,6 +1,10 @@
+/* ================================================= */
+/* === ESTILOS ORIGINAIS (Nav e Dropdown) === */
+/* ================================================= */
+
 body {
     font-family: Arial;
-    background: #fff;
+    background: #f4f7fa; /* Fundo cinza claro que definimos */
     margin: 0;
     padding: 0;
 }
@@ -64,4 +68,314 @@ nav ul li a:hover {
 
 .dropdown:hover .dropdown-menu {
     display: block;
+}
+
+/* ================================================= */
+/* === ESTILOS GLOBAIS (Layout e Módulo de Ponto) === */
+/* ================================================= */
+
+/* Layout principal (usado em todas as páginas) */
+.main-content {
+    padding-top: 80px; /* Ajuste para a altura da nav-bar fixa */
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.main-content h1 {
+    color: #333;
+}
+.main-content p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* Container principal do módulo de ponto */
+.ponto-module-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px 30px;
+    max-width: 900px;
+    margin: 20px auto; /* Centraliza o módulo */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef;
+}
+
+.ponto-module-container h3 {
+    color: #333;
+    margin-top: 0;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Grid para os 4 cards de horário */
+.ponto-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px; /* Espaço entre os cards */
+    margin-top: 20px;
+}
+
+/* Estilo individual de cada card (Entrada, Pausa, etc.) */
+.ponto-card {
+    flex: 1; /* Faz os 4 cards ocuparem o mesmo espaço */
+    background: #f9f9f9;
+    border: 2px dashed #ddd; /* Borda tracejada para indicar "pendente" */
+    border-radius: 10px;
+    padding: 20px 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.ponto-card i {
+    font-size: 24px;
+    color: #aaa; /* Ícone cinza quando pendente */
+}
+
+.ponto-card label {
+    display: block;
+    font-size: 14px;
+    color: #777;
+    margin: 8px 0;
+}
+
+.ponto-card .ponto-time {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #888;
+}
+
+/* Estilo do card DEPOIS que o ponto foi batido */
+.ponto-card.completed {
+    background: #e6f7f0; /* Fundo verde claro */
+    border-style: solid;
+    border-color: #00b050; /* Borda verde */
+}
+
+.ponto-card.completed i {
+    color: #00b050; /* Ícone verde */
+}
+
+.ponto-card.completed label {
+    color: #333;
+}
+
+.ponto-card.completed .ponto-time {
+    color: #0076fd; /* Hora em azul (cor do projeto) */
+}
+
+
+/* Estilo do botão principal "Bater Ponto" */
+.ponto-btn {
+    background: linear-gradient(90deg, #0076fd, #0276e2);
+    color: white;
+    padding: 18px 35px;
+    border-radius: 10px;
+    text-decoration: none;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 30px;
+    display: block; /* Faz o botão ocupar a largura */
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Garante que o padding não quebre o layout */
+}
+
+.ponto-btn:hover {
+    background: linear-gradient(90deg, #1956ff, #005de9 );
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(7, 91, 248, 0.3);
+}
+
+.ponto-btn i {
+    margin-right: 12px;
+}
+
+/* Estilo para botão desabilitado e texto de loading */
+.ponto-btn:disabled {
+    background: #b0c4de; /* Azul acinzentado */
+    cursor: not-allowed;
+}
+
+.ponto-loading-text {
+    text-align: center;
+    color: #005de9;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+.ponto-loading-text i {
+    margin-right: 8px;
+}
+
+
+/* ================================================================ */
+/* === ESTILOS ISOLADOS (Apenas para o Formulário do RH) === */
+/* === SÓ FUNCIONAM NA PÁGINA COM <body class="page-rh"> === */
+/* ================================================================ */
+
+/* Estilos para o "Card" do formulário */
+.page-rh .form-container {
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 30px 40px;
+    margin-top: 20px;
+    max-width: 850px; /* Formulário mais largo para as colunas */
+    margin-left: auto;  /* Centraliza o formulário */
+    margin-right: auto; /* Centraliza o formulário */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Efeito de "card" */
+}
+
+/* Títulos do formulário */
+.page-rh .form-container h2 {
+    text-align: center;
+    color: #075bf8;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.page-rh .form-container h3 {
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 8px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.page-rh .form-container hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+}
+
+/* Layout de colunas */
+.page-rh .form-row {
+    display: flex;
+    gap: 25px; /* Espaço entre as colunas */
+}
+
+.page-rh .form-group {
+    flex: 1; /* Faz cada grupo ocupar 50% do espaço na linha */
+    margin-bottom: 15px;
+}
+
+.page-rh .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Estilo unificado para todos os campos de input e select */
+.page-rh .form-group input[type="text"],
+.page-rh .form-group input[type="email"],
+.page-rh .form-group input[type="date"],
+.page-rh .form-group input[type="number"],
+.page-rh .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; 
+    font-size: 14px;
+    background-color: #fdfdfd;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Efeito de foco moderno */
+.page-rh .form-group input[type="text"]:focus,
+.page-rh .form-group input[type="email"]:focus,
+.page-rh .form-group input[type="date"]:focus,
+.page-rh .form-group input[type="number"]:focus,
+.page-rh .form-group select:focus {
+    outline: none;
+    border-color: #075bf8;
+    box-shadow: 0 0 0 3px rgba(7, 91, 248, 0.15);
+}
+
+/* Grupo de botões */
+.page-rh .button-group {
+    text-align: right;
+    margin-top: 20px;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 20px;
+}
+
+/* Estilo base do botão */
+.page-rh .submit-btn,
+.page-rh .cancel-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.page-rh .submit-btn:hover,
+.page-rh .cancel-btn:hover {
+    transform: translateY(-2px); /* Efeito de "levantar" */
+}
+
+/* Botão de Cadastrar (Primário) */
+.page-rh .submit-btn {
+    background: linear-gradient(90deg, #0076fd, #0276e2);
+    color: white;
+}
+
+.page-rh .submit-btn:hover {
+    background: linear-gradient(90deg, #1956ff, #005de9);
+    box-shadow: 0 4px 10px rgba(7, 91, 248, 0.3);
+}
+
+.page-rh .submit-btn i {
+    margin-right: 8px; /* Espaço para o ícone */
+}
+
+/* Botão de Cancelar (Secundário) */
+.page-rh .cancel-btn {
+    background-color: #f0f0f0;
+    color: #555;
+    margin-right: 10px;
+}
+
+.page-rh .cancel-btn:hover {
+    background-color: #e0e0e0;
+}
+
+
+/* Estilo para a "Previsão de Retorno" */
+.ponto-previsto {
+    display: block;
+    font-size: 13px;
+    color: #e67e22; /* Laranja */
+    font-weight: bold;
+    margin-bottom: 4px;
+    /* Define uma altura mínima para o layout não "pular" */
+    min-height: 1.2em; 
+}
+
+/* Estilo para o aviso de hora extra */
+.aviso-jornada {
+    background-color: #fff9e6; /* Amarelo bem claro */
+    border: 1px solid #ffc107; /* Amarelo (cor de aviso) */
+    color: #856404; /* Texto escuro para o aviso */
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    margin-bottom: -10px; /* Ajusta espaço antes do botão */
+    text-align: center;
+    font-weight: 500;
+}
+
+.aviso-jornada i {
+    margin-right: 8px;
 }

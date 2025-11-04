@@ -4,21 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Ponto</title>
-    <link rel="stylesheet" href="../dashboards/style_dashboard.css">
+    <title>Smart Ponto - Painel RH</title>
+    <link rel="stylesheet" href="style_dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
         integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
-<body>
+<body class="page-rh">
 
     <nav>
         <ul>
             <li class="dropdown">
                 <a href="#">Cadastros <i class="fas fa-chevron-down"></i></a>
                 <ul class="dropdown-menu">
-                    <li><a href="#">Funcionários</a></li>
+                    <li><a href="#" id="btn-cadastro-funcionario">Funcionários</a></li>
                     <li><a href="#">Departamentos</a></li>
                     <li><a href="#">Jornada de trabalho</a></li>
                 </ul>
@@ -37,6 +37,110 @@
         </ul>
     </nav>
 
-</body>
+    <div class="main-content">
+        <h1>Painel de Recursos Humanos</h1>
+        <p>Selecione uma opção no menu de navegação para começar.</p>
 
+        <div id="form-container-cadastro" class="form-container" style="display: none;">
+            
+            <form id="form-cadastro">
+                <h2>Cadastre um Novo Funcionário</h2>
+                
+                <h3>Dados Pessoais</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Ex: João da Silva">
+                    </div>
+                    <div class="form-group">
+                        <label for="cpf">CPF:</label>
+                        <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Corporativo:</label>
+                        <input type="email" id="email" name="email" required placeholder="miguel.silva@smartponto.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="admissao">Data de Admissão:</label>
+                        <input type="date" id="admissao" name="admissao" required>
+                    </div>
+                </div>
+
+                <hr>
+                <h3>Dados Contratuais</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cargo">Cargo:</label>
+                        <input type="text" id="cargo" name="cargo" placeholder="Ex: Analista de Sistemas Jr.">
+                    </div>
+                    <div class="form-group">
+                        <label for="departamento">Departamento:</label>
+                        <input type="text" id="departamento" name="departamento" placeholder="Ex: Tecnologia da Informação">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jornada">Jornada de Trabalho:</label>
+                        <select id="jornada" name="jornada" required>
+                            <option value="">Selecione a jornada</option>
+                            <option value="44h">44h Semanais (Integral)</option>
+                            <option value="40h">40h Semanais (Integral)</option>
+                            <option value="30h">30h Semanais (Parcial)</option>
+                            <option value="20h">20h Semanais (Meio Período)</option>
+                            <option value="home">Home Office (Regime Especial)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="salario">Salário (R$):</label>
+                        <input type="number" id="salario" name="salario" step="0.01" min="0" placeholder="Ex: 3500.50">
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" class="cancel-btn" id="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-plus-circle"></i> Cadastrar Funcionário
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Pega os elementos do DOM
+        const btnCadastro = document.getElementById('btn-cadastro-funcionario');
+        const formContainer = document.getElementById('form-container-cadastro');
+        const form = document.getElementById('form-cadastro');
+        const btnCancel = document.getElementById('btn-cancelar');
+
+        // Função para mostrar o formulário
+        btnCadastro.addEventListener('click', function(event) {
+            event.preventDefault(); 
+            formContainer.style.display = 'block'; 
+        });
+
+        // Função para esconder o formulário (no botão Cancelar)
+        btnCancel.addEventListener('click', function() {
+            formContainer.style.display = 'none'; 
+            form.reset(); // Limpa os campos do formulário
+        });
+
+        // Função de "sucesso" ao enviar
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            const nomeFuncionario = document.getElementById('nome').value;
+            alert('Funcionário "' + nomeFuncionario + '" cadastrado com sucesso! (Demonstração)');
+            
+            formContainer.style.display = 'none'; // Esconde o formulário
+            form.reset(); // Limpa os campos
+        });
+    </script>
+
+</body>
 </html>

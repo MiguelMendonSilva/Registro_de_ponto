@@ -6,26 +6,6 @@
     <title>Portal do Colaborador - Smart Ponto</title>
     <link rel="stylesheet" href="style_dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
-    <style>
-        /* Estilo adicional para o botão de ponto */
-        .ponto-btn {
-            background: linear-gradient(90deg, #0076fd, #0276e2);
-            color: white;
-            padding: 20px 40px;
-            border-radius: 10px;
-            text-decoration: none;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: bold;
-            margin-top: 30px;
-            display: inline-block;
-            border: none;
-            cursor: pointer;
-        }
-        .ponto-btn:hover {
-            background: linear-gradient(90deg, #1956ff, #005de9 );
-        }
-    </style>
 </head>
 <body>
     <nav>
@@ -37,9 +17,219 @@
     </nav>
     <div class="main-content">
         <h1>Portal do Colaborador</h1>
-        <button class="ponto-btn" onclick="alert('Ponto registrado com sucesso!')">
-            <i class="fas fa-clock"></i> Bater Ponto
-        </button>
-    </div>
+
+      <div class="ponto-module-container">
+            <h3>Meu registro de hoje (<span id="data-hoje"></span>)</h3>
+            
+            <div class="ponto-grid">
+                <div class="ponto-card" id="card-entrada">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <label>Entrada</label>
+                    <span id="time-entrada" class="ponto-time">--:--</span>
+                </div>
+                <div class="ponto-card" id="card-pausa">
+                    <i class="fas fa-mug-saucer"></i>
+                    <label>Pausa</label>
+                    <span id="time-pausa" class="ponto-time">--:--</span>
+                </div>
+                <div class="ponto-card" id="card-retorno">
+                    <i class="fas fa-laptop"></i>
+                    <label>Retorno</label>
+                    <span id="retorno-previsto" class="ponto-previsto"></span>
+                    <span id="time-retorno" class="ponto-time">--:--</span>
+                </div>
+                <div class="ponto-card" id="card-saida">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <label>Saída</label>
+                    <span id="time-saida" class="ponto-time">--:--</span>
+                </div>
+            </div>
+
+            <div id="aviso-jornada" class="aviso-jornada" style="display: none;"></div>
+
+            <button class="ponto-btn" id="btn-bater-ponto">
+                <i class="fas fa-clock"></i> Bater Ponto
+            </button>
+            <p id="ponto-loading" class="ponto-loading-text" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Obtendo localização, aguarde...
+            </p>
+        </div>
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ===============================================================
+            // Simulação de dados do usuário (do banco de dados)
+            // ===============================================================
+            const dadosUsuario = {
+                jornadaInicio: "08:00", 
+                jornadaFim: "18:00",
+                duracaoAlmocoMinutos: 60 
+            };
+            // ===============================================================
+
+            // 1. Pega os elementos da página
+            const dataHojeEl = document.getElementById('data-hoje');
+            const hoje = new Date();
+            dataHojeEl.textContent = hoje.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+            const btnBaterPonto = document.getElementById('btn-bater-ponto');
+            const loadingText = document.getElementById('ponto-loading');
+            const retornoPrevistoEl = document.getElementById('retorno-previsto');
+            const avisoJornadaEl = document.getElementById('aviso-jornada');
+
+            const timeSpans = {
+                entrada: document.getElementById('time-entrada'),
+                pausa: document.getElementById('time-pausa'),
+                retorno: document.getElementById('time-retorno'),
+                saida: document.getElementById('time-saida')
+            };
+
+            const cards = {
+                entrada: document.getElementById('card-entrada'),
+                pausa: document.getElementById('card-pausa'),
+                retorno: document.getElementById('card-retorno'),
+                saida: document.getElementById('card-saida')
+            };
+
+            // 3. Adiciona o "ouvidor" de clique no botão
+            btnBaterPonto.addEventListener('click', () => {
+                
+                let proximoPonto = null;
+                if (timeSpans.entrada.textContent === '--:--') {
+                    proximoPonto = 'entrada';
+                } else if (timeSpans.pausa.textContent === '--:--') {
+                    proximoPonto = 'pausa';
+                } else if (timeSpans.retorno.textContent === '--:--') {
+                    proximoPonto = 'retorno';
+                } else if (timeSpans.saida.textContent === '--:--') {
+                    proximoPonto = 'saida';
+                } else {
+                    alert('Todos os seus pontos de hoje já foram registrados!');
+                    return;
+                }
+
+                btnBaterPonto.disabled = true;
+                loadingText.style.display = 'block';
+
+                const agora = new Date();
+                const horaFormatada = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+                // 4. Pede a geolocalização
+                if (!navigator.geolocation) {
+                    alert('Geolocalização não é suportada pelo seu navegador.');
+                    habilitarBotao();
+                    return;
+                }
+
+                navigator.geolocation.getCurrentPosition(
+                    
+                    // ===============================================================
+                    // --- MUDANÇA AQUI ---
+                    // Transformamos a função em 'async' para poder "esperar" (await)
+                    // a resposta da API de mapas.
+                    // ===============================================================
+                    
+                    // Função em caso de SUCESSO
+                    async (position) => {
+                        const latitude = position.coords.latitude;
+                        const longitude = position.coords.longitude;
+                        
+                        // --- NOVO: Bloco de Geocodificação Reversa ---
+                        let localizacaoFormatada = `Lat/Long: ${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+                        
+                        try {
+                            // 1. Faz a chamada para a API do OpenStreetMap
+                            const urlApi = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=18`;
+                            
+                            const response = await fetch(urlApi);
+                            const data = await response.json();
+                            
+                            // 2. Tenta montar um endereço bonito (se a API encontrar)
+                            if (data && data.address) {
+                                const rua = data.address.road || data.address.pedestrian || "";
+                                const bairro = data.address.suburb || data.address.neighbourhood || "";
+                                const cidade = data.address.city || data.address.town || "";
+                                
+                                // Monta o endereço. Se a rua não vier, usa o endereço completo
+                                if (rua && bairro) {
+                                    localizacaoFormatada = `${rua}, ${bairro} - ${cidade}`;
+                                } else if (data.display_name) {
+                                    localizacaoFormatada = data.display_name; // Um endereço completo
+                                }
+                            }
+                        } catch (error) {
+                            console.error("Erro ao buscar endereço (Geocodificação Reversa):", error);
+                            // Se falhar (ex: sem internet), o 'localizacaoFormatada'
+                            // original (com Lat/Long) será usado.
+                        }
+                        // --- FIM DO NOVO BLOCO ---
+
+                        
+                        // Atualiza o card correspondente
+                        timeSpans[proximoPonto].textContent = horaFormatada;
+                        cards[proximoPonto].classList.add('completed');
+                        
+                        // Lógica do Almoço
+                        if (proximoPonto === 'pausa') {
+                            const horaRetorno = new Date(agora.getTime() + dadosUsuario.duracaoAlmocoMinutos * 60000);
+                            const horaRetornoFormatada = horaRetorno.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                            retornoPrevistoEl.textContent = `Previsto: ${horaRetornoFormatada}`;
+                        }
+                        
+                        if (proximoPonto === 'retorno') {
+                            retornoPrevistoEl.textContent = ""; 
+                        }
+                        
+                        // --- MUDANÇA AQUI: O alerta agora usa a nova variável 'localizacaoFormatada' ---
+                        alert(
+                            `Ponto de ${proximoPonto.toUpperCase()} registrado com sucesso!\n\n` +
+                            `Hora: ${horaFormatada}\n` +
+                            `Localização: ${localizacaoFormatada}` // <-- MUDOU AQUI
+                        );
+                        
+                        habilitarBotao();
+                        verificarStatusJornada(); // Roda a verificação de hora extra
+                    }, 
+                    // Função em caso de ERRO
+                    (error) => {
+                        alert('Erro ao obter localização. Ponto não registrado!\nPor favor, habilite a permissão de localização no seu navegador e tente novamente.');
+                        habilitarBotao();
+                    }
+                );
+            });
+
+            function habilitarBotao() {
+                btnBaterPonto.disabled = false;
+                loadingText.style.display = 'none';
+            }
+
+            // Função que verifica Hora Extra
+            function verificarStatusJornada() {
+                const agora = new Date();
+
+                const [fimHora, fimMinuto] = dadosUsuario.jornadaFim.split(':').map(Number);
+                const horarioSaida = new Date();
+                horarioSaida.setHours(fimHora, fimMinuto, 0, 0);
+
+                const estaEmHoraExtra = agora > horarioSaida;
+                const naoBateuSaida = timeSpans.saida.textContent === '--:--';
+                const jaEntrou = timeSpans.entrada.textContent !== '--:--';
+
+                if (estaEmHoraExtra && naoBateuSaida && jaEntrou) {
+                    avisoJornadaEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Seu horário de trabalho regular terminou. A partir de agora, você está em hora extra.';
+                    avisoJornadaEl.style.display = 'block';
+                } else {
+                    avisoJornadaEl.style.display = 'none';
+                }
+            }
+
+            // Roda as verificações
+            verificarStatusJornada(); 
+            setInterval(verificarStatusJornada, 60000); 
+
+        });
+    </script>
 </body>
 </html>
